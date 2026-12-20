@@ -68,7 +68,7 @@ export default function App() {
         {SECTIONS.map(s => (
           <button key={s} className={`item-nav ${PRIMARY.includes(s) ? '' : 'secondary'}`} aria-current={s === section ? 'page' : undefined} onClick={() => { location.hash = `/${s.toLowerCase()}`; }}><Icon n={s} /><span>{s}</span></button>
         ))}
-        <button className="item-nav more" aria-expanded={open} onClick={() => setOpen(o => !o)}><Icon n="More" /><span>More</span></button>
+        <button className="item-nav more" aria-expanded={open} aria-label={open ? "Close more navigation" : "Open more navigation"} onClick={() => setOpen(o => !o)}><Icon n="More" /><span>More</span></button>
       </nav>
       <main>
         <header className="top"><div><h1>{title}</h1><p>{sub}</p></div><span className="date">{todayISO()}</span></header>
