@@ -51,8 +51,8 @@ export interface Exercise {
 }
 
 export const DEFAULT_SETTINGS: UserSettings = {
-  id: 'settings', schemaVersion: 1, setupComplete: false, experience: 'beginner', unit: 'kg', theme: 'dark', uiVersion: 2,
-  accent: '#DD403A', secondary: '#F4D35E', surface: '#3E363F', background: '#F6FFF8',
+  id: 'settings', schemaVersion: 1, setupComplete: false, experience: 'beginner', unit: 'kg', theme: 'dark', uiVersion: 3,
+  accent: '#287C68', secondary: '#79AFA0', surface: '#263C38', background: '#F3F6F5',
   weekStartsOn: 0, recommendationsEnabled: true, secondaryMuscleWeight: 0.5
 };
 

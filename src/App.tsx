@@ -64,7 +64,7 @@ export default function App() {
   return (
     <div className="app">
       <nav className={`nav ${open ? 'open' : ''}`} aria-label="Main">
-        <div className="brand"><i>H</i>Hypertrophy Coach</div>
+        <div className="brand"><i>H</i><span>Hypertrophy Coach</span></div>
         {SECTIONS.map(s => (
           <button key={s} className={`item-nav ${PRIMARY.includes(s) ? '' : 'secondary'}`} aria-current={s === section ? 'page' : undefined} onClick={() => { location.hash = `/${s.toLowerCase()}`; }}><Icon n={s} /><span>{s}</span></button>
         ))}

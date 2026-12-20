@@ -63,7 +63,14 @@ export const newId = (): string => crypto.randomUUID();
 export async function initDb(): Promise<void> {
   const cur = await db.settings.get('settings');
   if (!cur) await db.settings.put(DEFAULT_SETTINGS);
-  else if ((cur.uiVersion ?? 0) < 2) await db.settings.update('settings', { theme: 'dark', uiVersion: 2 }); // one-time move to the new dark design
+  else if ((cur.uiVersion ?? 0) < 2) await db.settings.update('settings', { theme: 'dark', uiVersion: 2 }); // one-time move to the dark design
+  else if ((cur.uiVersion ?? 0) < 3) {
+    // Refresh only the original stock palette; preserve any colours the user customised.
+    const palette = cur.accent === '#DD403A' && cur.secondary === '#F4D35E' && cur.surface === '#3E363F'
+      ? { accent: '#287C68', secondary: '#79AFA0', surface: '#263C38' }
+      : {};
+    await db.settings.update('settings', { ...palette, uiVersion: 3 });
+  }
   if ((await db.muscles.count()) === 0) {
     await db.muscles.bulkPut(DEFAULT_MUSCLES.map(name => ({ id: mid(name), name, custom: false, archived: false })));
   }

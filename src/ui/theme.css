@@ -13,21 +13,21 @@
 
 /* ---------- tokens ---------- */
 :root {
-  --accent:#DD403A; --secondary:#F4D35E; --surface:#3E363F; --ok:#2f9e5f; --danger:#e5534b; --info:#4c8dff;
+  --accent:#287C68; --secondary:#79AFA0; --surface:#263C38; --ok:#26966B; --danger:#D65B59; --info:#5488C7;
   --warn-text:#8a5f00; --ok-text:#1f7a46;
-  --bg:#F6FFF8; --navbg:#ffffff; --panel:#ffffff; --raised:#f0f4f1; --inset:#f6f8f7; --border:#dde4df; --text:#2f2a31; --muted:#6b6470;
-  --radius:12px; --radius-sm:8px; --focus:var(--accent);
+  --bg:#F3F6F5; --navbg:#FAFCFB; --panel:#FFFFFF; --raised:#EDF2F0; --inset:#F6F8F7; --border:#DCE5E1; --text:#202B28; --muted:#687772;
+  --radius:14px; --radius-sm:9px; --focus:var(--accent);
   --font: 'DM Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-  --shadow-sm:0 1px 2px rgba(20,16,22,.06);
-  --shadow-md:0 8px 20px -8px rgba(20,16,22,.2), 0 1px 3px rgba(20,16,22,.06);
+  --shadow-sm:0 1px 2px rgba(24,42,34,.05), 0 1px 1px rgba(24,42,34,.03);
+  --shadow-md:0 12px 28px -12px rgba(18,40,30,.18), 0 2px 6px rgba(18,40,30,.05);
   --ease:cubic-bezier(.2,.7,.2,1); --t:.14s;
 }
 :root[data-theme='dark'] {
   color-scheme:dark;
-  --bg:#121013; --navbg:#0d0b0e; --panel:#1a171b; --raised:#232025; --inset:#131114; --border:#322e34; --text:#ece8ee; --muted:#8f8793;
-  --ok:#38b26d; --danger:#ff6b64; --warn-text:#f0c14b; --ok-text:#5fd394;
-  --shadow-sm:0 1px 2px rgba(0,0,0,.4);
-  --shadow-md:0 10px 24px -8px rgba(0,0,0,.65), 0 1px 3px rgba(0,0,0,.35);
+  --bg:#101715; --navbg:#121B18; --panel:#17211D; --raised:#1D2A25; --inset:#121B17; --border:#2B3A33; --text:#E7EFEB; --muted:#93A49B;
+  --ok:#49B889; --danger:#F07870; --warn-text:#E6BD70; --ok-text:#6BD1A4;
+  --shadow-sm:0 1px 2px rgba(0,0,0,.22);
+  --shadow-md:0 14px 30px -12px rgba(0,0,0,.55), 0 2px 6px rgba(0,0,0,.22);
 }
 
 * { box-sizing:border-box }
@@ -427,3 +427,93 @@ input[type=range].ci-range:focus-visible::-moz-range-thumb { box-shadow:0 0 0 4p
 .template-library { margin:14px 0; padding:14px; border:1px solid var(--line,rgba(255,255,255,.14)); border-radius:14px; }
 .cmp .cgrid label { padding:10px; border-radius:10px; background:color-mix(in srgb,var(--surface) 75%,transparent); }
 .cmp .cmp-head { align-items:center; gap:14px; }
+
+
+/* =====================================================================
+   HYpertrophy Coach · refined professional interface layer
+   Keeps the existing compact/data-rich design while improving hierarchy,
+   depth, responsive behaviour and useful interaction feedback.
+   ===================================================================== */
+:root { --ease:cubic-bezier(.2,.75,.25,1); --t:.18s; }
+body { font-size:14px; line-height:1.55; }
+button, input, select, textarea { font-family:inherit; }
+.app { grid-template-columns:244px minmax(0,1fr); }
+.nav { padding:20px 13px; gap:5px; box-shadow:1px 0 0 color-mix(in srgb,var(--border) 65%,transparent); }
+.brand { padding:3px 9px 22px; font-size:.96rem; letter-spacing:-.025em; }
+.brand i { width:34px; height:34px; border-radius:11px; background:var(--accent); box-shadow:0 5px 14px color-mix(in srgb,var(--accent) 22%,transparent); }
+.nav button.item-nav { min-height:42px; border-radius:9px; padding:0 12px; font-size:.875rem; }
+.nav button.item-nav[aria-current='page'] { background:color-mix(in srgb,var(--accent) 12%,var(--panel)); box-shadow:inset 3px 0 0 var(--accent); }
+main { max-width:1440px; padding:28px clamp(20px,3vw,42px) 44px; }
+.top { align-items:center; margin-bottom:22px; padding-bottom:17px; border-bottom:1px solid var(--border); }
+.top h1 { font-size:1.45rem; text-transform:none; letter-spacing:-.045em; font-weight:700; line-height:1.2; }
+.top p { margin-top:5px; font-size:.86rem; }
+.top .date { border-radius:9px; padding:7px 11px; font-weight:600; background:var(--panel); }
+.card { padding:17px 18px; margin-bottom:14px; border-radius:var(--radius); box-shadow:var(--shadow-sm); }
+.card:hover { border-color:color-mix(in srgb,var(--accent) 18%,var(--border)); }
+.card h2 { font-size:.73rem; letter-spacing:.075em; margin-bottom:12px; }
+h3 { font-size:.9rem; letter-spacing:-.015em; }
+.grid2 { gap:14px; }
+.stats { gap:12px; margin-bottom:14px; }
+.stat { padding:15px 16px; border-radius:var(--radius); box-shadow:var(--shadow-sm); transition:transform .2s var(--ease),border-color .2s var(--ease),box-shadow .2s var(--ease); }
+.stat:hover { transform:translateY(-2px); border-color:color-mix(in srgb,var(--accent) 28%,var(--border)); box-shadow:var(--shadow-md); }
+.stat-l { font-size:.68rem; letter-spacing:.075em; }
+.stat-v { font-size:1.58rem; font-weight:700; letter-spacing:-.045em; margin-top:4px; }
+.stat-s { margin-top:4px; line-height:1.4; }
+.bar { height:7px; border:0; background:var(--raised); }
+.bar div { background:var(--accent); }
+.btn { min-height:38px; padding:0 15px; border-radius:9px; box-shadow:0 1px 2px color-mix(in srgb,var(--accent) 12%,transparent); }
+.btn:hover { filter:brightness(1.06); transform:translateY(-1px); box-shadow:0 4px 10px color-mix(in srgb,var(--accent) 18%,transparent); }
+.btn:active { transform:translateY(0); filter:brightness(.96); }
+.btn.ghost { box-shadow:none; }
+.btn.ghost:hover { transform:translateY(-1px); box-shadow:var(--shadow-sm); }
+.tabs { gap:3px; padding:4px; border-radius:11px; margin-bottom:14px; }
+.tabs button { min-height:34px; padding:0 14px; border-radius:8px; }
+.tabs button[aria-current='page'] { color:var(--accent); border-color:color-mix(in srgb,var(--accent) 22%,var(--border)); background:var(--panel); box-shadow:var(--shadow-sm); }
+.chip { min-height:25px; padding:2px 10px; }
+.chip::before { background:var(--accent); }
+.badge { padding:3px 9px; font-size:.7rem; }
+input, select, textarea { border-radius:9px; }
+input:focus, select:focus, textarea:focus { box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 13%,transparent); }
+.item { padding:11px 0; }
+.tbl th { padding:10px 9px; }
+.tbl td { padding:10px 9px; }
+.setrow { padding:6px; border-radius:11px; }
+.setrow.done { box-shadow:inset 3px 0 0 var(--ok); }
+.timer { border-radius:12px; padding:10px 15px; background:var(--surface); }
+.timer::before { background:var(--ok); box-shadow:0 0 0 4px color-mix(in srgb,var(--ok) 18%,transparent); }
+.rec { border-radius:10px; padding:11px 13px; background:color-mix(in srgb,var(--secondary) 7%,var(--raised)); border-left-width:3px; }
+.wk, .wk-day-card, .exercise-tile, .recipe-tile, .template-library { border-radius:12px; }
+.wk.today { box-shadow:inset 3px 0 0 var(--accent); }
+.ex { border-radius:9px; padding:8px 11px; }
+.cald { border-radius:9px; }
+.cald.today { box-shadow:inset 0 0 0 1px var(--accent); background:color-mix(in srgb,var(--accent) 5%,var(--panel)); }
+.ms-btn { border-radius:9px; }
+.ms-panel { border-radius:12px; }
+/* Consistent state feedback: clear, calm and accessible rather than game-like. */
+[role='status'], .notice, .success, .alert { border-radius:10px; }
+[role='status'].chip { animation:statusIn .22s var(--ease) both; }
+@keyframes statusIn { from { opacity:0; transform:translateY(4px) } to { opacity:1; transform:none } }
+button, .cald, .ms-opt, .exercise-pick-tile { -webkit-tap-highlight-color:transparent; }
+button:focus-visible, .cald:focus-visible, .ms-opt:focus-visible { outline:2px solid var(--focus); outline-offset:2px; }
+@media (min-width:761px) {
+  main { margin:0 auto; }
+  .nav { min-width:0; }
+}
+@media (max-width:760px) {
+  .app { grid-template-columns:1fr; }
+  .nav { background:color-mix(in srgb,var(--navbg) 94%,transparent); backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px); box-shadow:0 -5px 22px rgba(0,0,0,.08); }
+  main { padding:17px 14px calc(112px + env(safe-area-inset-bottom)); }
+  .top { margin-bottom:16px; padding-bottom:13px; }
+  .top h1 { font-size:1.28rem; }
+  .card { padding:14px; }
+  .stats { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .stat { padding:12px; }
+  .stat-v { font-size:1.35rem; }
+  .nav button.item-nav { min-height:54px; }
+}
+@media (max-width:390px) {
+  main { padding-left:10px; padding-right:10px; }
+  .stats { gap:8px; }
+  .stat { padding:10px; }
+  .stat-v { font-size:1.2rem; }
+}

@@ -70,7 +70,7 @@ export default function Settings({ settings: s }: { settings: UserSettings }) {
           <label>Surface<input type="color" value={s.surface} onChange={e => updateSettings({ surface: e.target.value })} /></label>
           <label>Background<input type="color" value={s.background} onChange={e => updateSettings({ background: e.target.value })} /></label>
         </div>
-        <button className="btn ghost" onClick={() => updateSettings({ accent: '#DD403A', secondary: '#F4D35E', surface: '#3E363F', background: '#F6FFF8' })}>Reset colours</button>
+        <button className="btn ghost" onClick={() => updateSettings({ accent: '#287C68', secondary: '#79AFA0', surface: '#263C38', background: '#F3F6F5' })}>Reset colours</button>
       </div>
       <DataPanel />
     </>
